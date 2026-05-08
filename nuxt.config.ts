@@ -1,7 +1,16 @@
 export default defineNuxtConfig({
   devtools: { enabled: false },
 
-  modules: ['@nuxtjs/tailwindcss'],
+  modules: ['@nuxtjs/tailwindcss', '@nuxtjs/sitemap'],
+
+  site: {
+    url: process.env.NUXT_PUBLIC_SITE_URL || 'https://unq.digital',
+    name: 'UNQ Digital',
+  },
+
+  sitemap: {
+    discoverImages: false,
+  },
 
   vite: {
     build: {
@@ -39,6 +48,22 @@ export default defineNuxtConfig({
         },
         { property: 'og:image', content: '/images/card.png' },
         { name: 'twitter:card', content: 'summary_large_image' },
+      ],
+      script: [
+        {
+          innerHTML: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T8HRNL8S');`,
+        },
+      ],
+      noscript: [
+        {
+          tagPosition: 'bodyOpen',
+          innerHTML:
+            '<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T8HRNL8S" height="0" width="0" style="display:none;visibility:hidden"></iframe>',
+        },
       ],
     },
   },
