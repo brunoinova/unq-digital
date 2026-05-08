@@ -1,9 +1,23 @@
 <template>
-  <section class="hero-section flex items-center relative overflow-hidden py-14 md:py-20">
-    <div class="absolute inset-0 bg-gradient-to-br from-zinc-900 via-black to-zinc-900 opacity-95"></div>
+  <section class="relative overflow-hidden bg-black">
+    <div class="relative w-full">
+      <picture>
+        <source
+          media="(min-width: 768px)"
+          srcset="/images/card.png"
+        />
+        <img
+          src="/images/card2.png"
+          alt="UNQ Digital"
+          class="h-auto w-full"
+        />
+      </picture>
 
-    <div class="site-container grid gap-10 items-center relative z-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(16rem,0.95fr)] lg:gap-12">
-      <div>
+      <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black to-transparent"></div>
+    </div>
+
+    <div class="site-container py-12 sm:py-14 md:py-16">
+      <div class="max-w-3xl">
         <span class="eyebrow text-zinc-400">
           Desenvolvimento • Tecnologia • Soluções Digitais
         </span>
@@ -32,16 +46,6 @@
             Explorar ferramentas
           </NuxtLink>
         </div>
-      </div>
-
-      <div class="relative flex justify-center lg:justify-end">
-        <div class="hero-glow absolute bg-white/10 blur-3xl rounded-full"></div>
-
-        <img
-          src="/images/bruno.jpeg"
-          alt="Bruno Oliveira"
-          class="relative z-10 w-full max-w-[22rem] lg:max-w-[26.25rem] rounded-[1.5rem] border border-white/10 shadow-2xl"
-        />
       </div>
     </div>
   </section>
