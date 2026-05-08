@@ -65,13 +65,13 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <main class="min-h-screen pt-40 pb-20">
-    <section class="max-w-4xl mx-auto px-6">
+  <main class="page-shell">
+    <section class="site-container max-w-4xl">
       <NuxtLink to="/ferramentas" class="text-zinc-500 hover:text-white transition">
         Voltar para ferramentas
       </NuxtLink>
 
-      <h1 class="text-5xl md:text-6xl font-black mt-6">
+      <h1 class="page-title-fluid font-black mt-6">
         Pomodoro
       </h1>
 
@@ -79,23 +79,23 @@ onBeforeUnmount(() => {
         Um temporizador simples para alternar entre foco e pausa.
       </p>
 
-      <div class="mt-12 rounded-3xl border border-white/10 bg-white/5 p-8 md:p-12 text-center">
+      <div class="mt-8 sm:mt-12 card-surface responsive-panel text-center">
         <span class="inline-flex px-4 py-2 rounded-full bg-white/10 text-zinc-300">
           {{ modeLabel }}
         </span>
 
-        <div class="text-7xl md:text-8xl font-black tabular-nums mt-8">
+        <div class="tool-time font-black tabular-nums mt-8">
           {{ formattedTime }}
         </div>
 
-        <div class="flex flex-wrap justify-center gap-4 mt-10">
-          <button v-if="!isRunning" class="bg-white text-black px-7 py-4 rounded-full font-semibold" @click="start">
+        <div class="flex flex-wrap justify-center gap-3 sm:gap-4 mt-8 sm:mt-10">
+          <button v-if="!isRunning" class="responsive-action mobile-full-action bg-white text-black px-6 sm:px-7 py-3 sm:py-4 rounded-full font-semibold" @click="start">
             Iniciar
           </button>
-          <button v-else class="bg-white text-black px-7 py-4 rounded-full font-semibold" @click="pause">
+          <button v-else class="responsive-action mobile-full-action bg-white text-black px-6 sm:px-7 py-3 sm:py-4 rounded-full font-semibold" @click="pause">
             Pausar
           </button>
-          <button class="border border-white/20 px-7 py-4 rounded-full hover:bg-white/10 transition" @click="reset">
+          <button class="responsive-action mobile-full-action border border-white/20 px-6 sm:px-7 py-3 sm:py-4 rounded-full hover:bg-white/10 transition" @click="reset">
             Reiniciar
           </button>
         </div>
@@ -113,24 +113,24 @@ onBeforeUnmount(() => {
         </div>
 
         <div class="flex flex-wrap justify-center gap-3 mt-6">
-          <button class="border border-white/20 px-5 py-3 rounded-full hover:bg-white/10 transition" @click="setMode('focus')">
+          <button class="responsive-action mobile-full-action border border-white/20 px-5 py-3 rounded-full hover:bg-white/10 transition" @click="setMode('focus')">
             Ir para foco
           </button>
-          <button class="border border-white/20 px-5 py-3 rounded-full hover:bg-white/10 transition" @click="setMode('break')">
+          <button class="responsive-action mobile-full-action border border-white/20 px-5 py-3 rounded-full hover:bg-white/10 transition" @click="setMode('break')">
             Ir para pausa
           </button>
         </div>
       </div>
 
-      <section class="mt-16 grid md:grid-cols-2 gap-6">
-        <article class="p-6 rounded-3xl border border-white/10 bg-white/5">
+      <section class="mt-12 sm:mt-16 grid md:grid-cols-2 gap-4 sm:gap-6">
+        <article class="card-surface p-5 sm:p-6">
           <h2 class="text-2xl font-bold">Como funciona</h2>
           <p class="text-zinc-400 mt-3 leading-relaxed">
             O metodo Pomodoro alterna blocos de foco com pausas curtas. Ajuste os minutos conforme sua rotina e inicie o temporizador.
           </p>
         </article>
 
-        <article class="p-6 rounded-3xl border border-white/10 bg-white/5">
+        <article class="card-surface p-5 sm:p-6">
           <h2 class="text-2xl font-bold">Quando usar</h2>
           <p class="text-zinc-400 mt-3 leading-relaxed">
             Use para estudar, programar, escrever, organizar tarefas ou manter concentracao em atividades longas.

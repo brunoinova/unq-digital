@@ -10,17 +10,17 @@ useSeoMeta({
 </script>
 
 <template>
-  <section class="min-h-screen pt-40 pb-20">
-    <div class="max-w-7xl mx-auto px-6">
-      <span class="text-zinc-500 uppercase tracking-[0.3em] text-sm">
+  <section class="page-shell">
+    <div class="site-container">
+      <span class="eyebrow">
         Contato
       </span>
 
-      <h1 class="text-5xl md:text-6xl font-black mt-4">
+      <h1 class="page-title-fluid font-black mt-4">
         Vamos conversar?
       </h1>
 
-      <p class="text-zinc-400 text-lg mt-6 max-w-3xl leading-relaxed">
+      <p class="text-zinc-400 text-base sm:text-lg mt-6 max-w-3xl leading-relaxed">
         Entre em contato para solicitar um orcamento ou tirar duvidas sobre seu
         proximo projeto digital.
       </p>
@@ -28,7 +28,7 @@ useSeoMeta({
       <a
         href="https://wa.me/551639645919"
         target="_blank"
-        class="inline-flex mt-10 bg-white text-black px-7 py-4 rounded-full font-semibold hover:scale-105 transition"
+        class="responsive-action mobile-full-action mt-10 bg-white text-black px-6 sm:px-7 py-3 sm:py-4 rounded-full font-semibold hover:scale-105 transition"
       >
         Chamar no WhatsApp
       </a>

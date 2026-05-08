@@ -58,59 +58,59 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <main class="min-h-screen pt-40 pb-20">
-    <section class="max-w-4xl mx-auto px-6">
+  <main class="page-shell">
+    <section class="site-container max-w-4xl">
       <NuxtLink to="/ferramentas" class="text-zinc-500 hover:text-white transition">
         Voltar para ferramentas
       </NuxtLink>
 
-      <h1 class="text-5xl md:text-6xl font-black mt-6">
+      <h1 class="page-title-fluid font-black mt-6">
         Cronometro Online
       </h1>
 
-      <div class="mt-12 rounded-3xl border border-white/10 bg-white/5 p-8 md:p-12 text-center">
-        <div class="text-5xl md:text-7xl font-black tabular-nums">
+      <div class="mt-8 sm:mt-12 card-surface responsive-panel text-center">
+        <div class="tool-time font-black tabular-nums break-all">
           {{ formattedTime }}
         </div>
 
-        <div class="flex flex-wrap justify-center gap-4 mt-10">
-          <button v-if="!isRunning" class="bg-white text-black px-7 py-4 rounded-full font-semibold" @click="start">
+        <div class="flex flex-wrap justify-center gap-3 sm:gap-4 mt-8 sm:mt-10">
+          <button v-if="!isRunning" class="responsive-action mobile-full-action bg-white text-black px-6 sm:px-7 py-3 sm:py-4 rounded-full font-semibold" @click="start">
             Iniciar
           </button>
-          <button v-else class="bg-white text-black px-7 py-4 rounded-full font-semibold" @click="pause">
+          <button v-else class="responsive-action mobile-full-action bg-white text-black px-6 sm:px-7 py-3 sm:py-4 rounded-full font-semibold" @click="pause">
             Pausar
           </button>
-          <button class="border border-white/20 px-7 py-4 rounded-full hover:bg-white/10 transition" @click="addLap">
+          <button class="responsive-action mobile-full-action border border-white/20 px-6 sm:px-7 py-3 sm:py-4 rounded-full hover:bg-white/10 transition" @click="addLap">
             Volta
           </button>
-          <button class="border border-white/20 px-7 py-4 rounded-full hover:bg-white/10 transition" @click="reset">
+          <button class="responsive-action mobile-full-action border border-white/20 px-6 sm:px-7 py-3 sm:py-4 rounded-full hover:bg-white/10 transition" @click="reset">
             Zerar
           </button>
         </div>
       </div>
 
-      <div v-if="laps.length" class="mt-8 rounded-3xl border border-white/10 bg-white/5 p-6">
+      <div v-if="laps.length" class="mt-8 card-surface p-5 sm:p-6">
         <h2 class="text-xl font-bold mb-4">
           Voltas
         </h2>
 
         <ol class="space-y-3">
-          <li v-for="(lap, index) in laps" :key="`${lap}-${index}`" class="flex justify-between text-zinc-300">
+          <li v-for="(lap, index) in laps" :key="`${lap}-${index}`" class="flex flex-wrap justify-between gap-2 text-zinc-300">
             <span>Volta {{ laps.length - index }}</span>
             <span class="font-mono">{{ lap }}</span>
           </li>
         </ol>
       </div>
 
-      <section class="mt-16 grid md:grid-cols-2 gap-6">
-        <article class="p-6 rounded-3xl border border-white/10 bg-white/5">
+      <section class="mt-12 sm:mt-16 grid md:grid-cols-2 gap-4 sm:gap-6">
+        <article class="card-surface p-5 sm:p-6">
           <h2 class="text-2xl font-bold">Para que serve</h2>
           <p class="text-zinc-400 mt-3 leading-relaxed">
             Use o cronometro para medir treinos, estudos, tarefas, reunioes, jogos e qualquer atividade que precise de controle de tempo.
           </p>
         </article>
 
-        <article class="p-6 rounded-3xl border border-white/10 bg-white/5">
+        <article class="card-surface p-5 sm:p-6">
           <h2 class="text-2xl font-bold">Registro de voltas</h2>
           <p class="text-zinc-400 mt-3 leading-relaxed">
             O botao de volta salva tempos intermediarios para comparar etapas sem interromper a contagem principal.

@@ -1,24 +1,63 @@
+<script setup>
+const isMenuOpen = ref(false)
+const route = useRoute()
+
+watch(
+  () => route.fullPath,
+  () => {
+    isMenuOpen.value = false
+  },
+)
+</script>
+
 <template>
-  <header class="fixed top-0 left-0 w-full z-50 bg-black/50 backdrop-blur border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-      <NuxtLink to="/" class="text-2xl font-bold tracking-wide">
-        UNQ DIGITAL
-      </NuxtLink>
+  <header class="site-navbar">
+    <div class="site-container">
+      <div class="navbar-inner">
+        <NuxtLink to="/" class="navbar-brand">
+          UNQ DIGITAL
+        </NuxtLink>
 
-      <nav class="hidden md:flex gap-8 text-sm text-zinc-300">
-        <NuxtLink to="/">Início</NuxtLink>
-        <NuxtLink to="/sobre">Sobre</NuxtLink>
-        <NuxtLink to="/ferramentas">Ferramentas</NuxtLink>
-        <NuxtLink to="/contato">Contato</NuxtLink>
-      </nav>
+        <button
+          type="button"
+          class="navbar-toggler"
+          :aria-expanded="isMenuOpen ? 'true' : 'false'"
+          aria-controls="site-navigation"
+          aria-label="Abrir menu"
+          @click="isMenuOpen = !isMenuOpen"
+        >
+          <span class="navbar-toggler-icon" aria-hidden="true"></span>
+        </button>
 
-      <a
-        href="https://wa.me/551639645919"
-        target="_blank"
-        class="bg-white text-black px-5 py-2 rounded-full text-sm font-semibold hover:scale-105 transition"
-      >
-        Solicitar orçamento
-      </a>
+        <div
+          id="site-navigation"
+          class="navbar-collapse"
+          :class="{ 'is-open': isMenuOpen }"
+        >
+          <nav class="navbar-nav" aria-label="Navegação principal">
+            <NuxtLink to="/" class="navbar-link">
+              Início
+            </NuxtLink>
+            <NuxtLink to="/sobre" class="navbar-link">
+              Sobre
+            </NuxtLink>
+            <NuxtLink to="/ferramentas" class="navbar-link">
+              Ferramentas
+            </NuxtLink>
+            <NuxtLink to="/contato" class="navbar-link">
+              Contato
+            </NuxtLink>
+          </nav>
+
+          <a
+            href="https://wa.me/551639645919"
+            target="_blank"
+            class="navbar-cta mt-3"
+          >
+            Solicitar orçamento
+          </a>
+        </div>
+      </div>
     </div>
   </header>
 </template>

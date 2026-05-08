@@ -23,13 +23,13 @@ const clearHistory = () => {
 </script>
 
 <template>
-  <main class="min-h-screen pt-40 pb-20">
-    <section class="max-w-4xl mx-auto px-6">
+  <main class="page-shell">
+    <section class="site-container max-w-4xl">
       <NuxtLink to="/ferramentas" class="text-zinc-500 hover:text-white transition">
         Voltar para ferramentas
       </NuxtLink>
 
-      <h1 class="text-5xl md:text-6xl font-black mt-6">
+      <h1 class="page-title-fluid font-black mt-6">
         Cara ou Coroa
       </h1>
 
@@ -37,17 +37,17 @@ const clearHistory = () => {
         Uma decisao simples, gratuita e sem enrolacao.
       </p>
 
-      <div class="mt-12 rounded-3xl border border-white/10 bg-white/5 p-8 md:p-12 text-center">
-        <div class="mx-auto w-44 h-44 rounded-full border border-white/20 bg-gradient-to-br from-white to-zinc-500 text-black flex items-center justify-center text-3xl font-black shadow-2xl">
+      <div class="mt-8 sm:mt-12 card-surface responsive-panel text-center">
+        <div class="mx-auto size-36 sm:size-44 rounded-full border border-white/20 bg-gradient-to-br from-white to-zinc-500 text-black flex items-center justify-center text-2xl sm:text-3xl font-black shadow-2xl text-center px-4">
           {{ result }}
         </div>
 
-        <div class="flex flex-wrap justify-center gap-4 mt-10">
-          <button class="bg-white text-black px-7 py-4 rounded-full font-semibold hover:scale-105 transition" @click="flipCoin">
+        <div class="flex flex-wrap justify-center gap-3 sm:gap-4 mt-8 sm:mt-10">
+          <button class="responsive-action mobile-full-action bg-white text-black px-6 sm:px-7 py-3 sm:py-4 rounded-full font-semibold hover:scale-105 transition" @click="flipCoin">
             Sortear
           </button>
 
-          <button class="border border-white/20 px-7 py-4 rounded-full hover:bg-white/10 transition" @click="clearHistory">
+          <button class="responsive-action mobile-full-action border border-white/20 px-6 sm:px-7 py-3 sm:py-4 rounded-full hover:bg-white/10 transition" @click="clearHistory">
             Limpar
           </button>
         </div>
@@ -69,15 +69,15 @@ const clearHistory = () => {
         </div>
       </div>
 
-      <section class="mt-16 grid md:grid-cols-2 gap-6">
-        <article class="p-6 rounded-3xl border border-white/10 bg-white/5">
+      <section class="mt-12 sm:mt-16 grid md:grid-cols-2 gap-4 sm:gap-6">
+        <article class="card-surface p-5 sm:p-6">
           <h2 class="text-2xl font-bold">Como usar</h2>
           <p class="text-zinc-400 mt-3 leading-relaxed">
             Clique em sortear para gerar um resultado aleatorio entre cara e coroa. Use quando precisar escolher entre duas opcoes de forma imparcial.
           </p>
         </article>
 
-        <article class="p-6 rounded-3xl border border-white/10 bg-white/5">
+        <article class="card-surface p-5 sm:p-6">
           <h2 class="text-2xl font-bold">Quando ajuda</h2>
           <p class="text-zinc-400 mt-3 leading-relaxed">
             A ferramenta e util para decisoes rapidas, brincadeiras, sorteios simples e combinados do dia a dia.

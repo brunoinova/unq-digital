@@ -3,6 +3,15 @@ export default defineNuxtConfig({
 
   modules: ['@nuxtjs/tailwindcss'],
 
+  vite: {
+    build: {
+      target: ['es2019', 'chrome64', 'edge79', 'firefox67', 'safari12'],
+    },
+    esbuild: {
+      target: 'es2019',
+    },
+  },
+
   app: {
     head: {
       htmlAttrs: {

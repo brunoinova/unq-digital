@@ -2,10 +2,10 @@
 useSeoMeta({
   title: 'Sites, sistemas e ferramentas online',
   description:
-    'UNQ Digital cria sites, sistemas personalizados e ferramentas online gratuitas com foco em performance, clareza e resultado.',
+    'UNQ Digital cria sites, sistemas personalizados e ferramentas online com foco em performance, clareza e resultado.',
   ogTitle: 'UNQ Digital - Sites, sistemas e ferramentas online',
   ogDescription:
-    'Desenvolvimento de sites, sistemas personalizados e ferramentas online gratuitas para facilitar o dia a dia.',
+    'Desenvolvimento de sites, sistemas personalizados e ferramentas online para facilitar o dia a dia.',
 })
 </script>
 

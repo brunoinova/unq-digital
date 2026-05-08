@@ -70,13 +70,13 @@ const resetGame = () => {
 </script>
 
 <template>
-  <main class="volley-page min-h-screen pt-28 md:pt-40 pb-12 md:pb-20">
-    <section class="max-w-7xl mx-auto px-4 md:px-6">
+  <main class="volley-page page-shell">
+    <section class="site-container">
       <NuxtLink to="/ferramentas" class="page-back text-zinc-500 hover:text-white transition">
         Voltar para ferramentas
       </NuxtLink>
 
-      <h1 class="page-title text-4xl md:text-6xl font-black mt-6">
+      <h1 class="page-title page-title-fluid font-black mt-6">
         Placar de Volei
       </h1>
 
@@ -84,9 +84,9 @@ const resetGame = () => {
         Controle pontos e sets durante a partida. Ideal para treinos, jogos amadores e campeonatos pequenos.
       </p>
 
-      <div class="scoreboard-grid grid md:grid-cols-2 gap-4 md:gap-6 mt-8 md:mt-12">
-        <article class="score-card score-card-red rounded-3xl border border-white/20 p-4 md:p-6">
-          <input v-model="teamA" class="team-input w-full bg-black/25 border border-white/20 rounded-2xl px-4 py-3 text-xl md:text-2xl font-black text-white outline-none focus:border-white/70">
+      <div class="scoreboard-grid grid lg:grid-cols-2 gap-4 md:gap-6 mt-8 md:mt-12">
+        <article class="score-card score-card-red rounded-[1.25rem] md:rounded-[1.5rem] border border-white/20 p-4 md:p-6 min-w-0">
+          <input v-model="teamA" class="team-input w-full bg-black/25 border border-white/20 rounded-2xl px-4 py-3 text-lg sm:text-xl md:text-2xl font-black text-white outline-none focus:border-white/70">
 
           <div class="score-number font-black text-center tabular-nums leading-none my-5 md:my-10">
             {{ pointsA }}
@@ -96,21 +96,21 @@ const resetGame = () => {
             Sets: <strong class="text-white">{{ setsA }}</strong>
           </div>
 
-          <div class="control-grid grid grid-cols-3 gap-2 md:gap-3">
-            <button class="primary-control bg-white text-black py-4 rounded-2xl md:rounded-full font-black text-sm md:text-base" @click="addPoint('a')">
+          <div class="control-grid grid sm:grid-cols-3 gap-2 md:gap-3">
+            <button class="primary-control responsive-action bg-white text-black px-3 py-3 md:py-4 rounded-2xl md:rounded-full font-black text-sm md:text-base" @click="addPoint('a')">
               + Ponto
             </button>
-            <button class="secondary-control border border-white/30 bg-black/20 py-4 rounded-2xl md:rounded-full font-semibold text-sm md:text-base" @click="removePoint('a')">
+            <button class="secondary-control responsive-action border border-white/30 bg-black/20 px-3 py-3 md:py-4 rounded-2xl md:rounded-full font-semibold text-sm md:text-base" @click="removePoint('a')">
               - Ponto
             </button>
-            <button class="secondary-control border border-white/30 bg-black/20 py-4 rounded-2xl md:rounded-full font-semibold text-sm md:text-base" @click="addSet('a')">
+            <button class="secondary-control responsive-action border border-white/30 bg-black/20 px-3 py-3 md:py-4 rounded-2xl md:rounded-full font-semibold text-sm md:text-base" @click="addSet('a')">
               + Set
             </button>
           </div>
         </article>
 
-        <article class="score-card score-card-blue rounded-3xl border border-white/20 p-4 md:p-6">
-          <input v-model="teamB" class="team-input w-full bg-black/25 border border-white/20 rounded-2xl px-4 py-3 text-xl md:text-2xl font-black text-white outline-none focus:border-white/70">
+        <article class="score-card score-card-blue rounded-[1.25rem] md:rounded-[1.5rem] border border-white/20 p-4 md:p-6 min-w-0">
+          <input v-model="teamB" class="team-input w-full bg-black/25 border border-white/20 rounded-2xl px-4 py-3 text-lg sm:text-xl md:text-2xl font-black text-white outline-none focus:border-white/70">
 
           <div class="score-number font-black text-center tabular-nums leading-none my-5 md:my-10">
             {{ pointsB }}
@@ -120,14 +120,14 @@ const resetGame = () => {
             Sets: <strong class="text-white">{{ setsB }}</strong>
           </div>
 
-          <div class="control-grid grid grid-cols-3 gap-2 md:gap-3">
-            <button class="primary-control bg-white text-black py-4 rounded-2xl md:rounded-full font-black text-sm md:text-base" @click="addPoint('b')">
+          <div class="control-grid grid sm:grid-cols-3 gap-2 md:gap-3">
+            <button class="primary-control responsive-action bg-white text-black px-3 py-3 md:py-4 rounded-2xl md:rounded-full font-black text-sm md:text-base" @click="addPoint('b')">
               + Ponto
             </button>
-            <button class="secondary-control border border-white/30 bg-black/20 py-4 rounded-2xl md:rounded-full font-semibold text-sm md:text-base" @click="removePoint('b')">
+            <button class="secondary-control responsive-action border border-white/30 bg-black/20 px-3 py-3 md:py-4 rounded-2xl md:rounded-full font-semibold text-sm md:text-base" @click="removePoint('b')">
               - Ponto
             </button>
-            <button class="secondary-control border border-white/30 bg-black/20 py-4 rounded-2xl md:rounded-full font-semibold text-sm md:text-base" @click="addSet('b')">
+            <button class="secondary-control responsive-action border border-white/30 bg-black/20 px-3 py-3 md:py-4 rounded-2xl md:rounded-full font-semibold text-sm md:text-base" @click="addSet('b')">
               + Set
             </button>
           </div>
@@ -135,26 +135,26 @@ const resetGame = () => {
       </div>
 
       <div class="match-controls flex flex-wrap gap-3 md:gap-4 mt-5 md:mt-8">
-        <button class="border border-white/20 px-5 md:px-6 py-3 md:py-4 rounded-full hover:bg-white/10 transition font-semibold" @click="swapTeams">
+        <button class="responsive-action mobile-full-action border border-white/20 px-5 md:px-6 py-3 md:py-4 rounded-full hover:bg-white/10 transition font-semibold" @click="swapTeams">
           Trocar lados
         </button>
-        <button class="border border-white/20 px-5 md:px-6 py-3 md:py-4 rounded-full hover:bg-white/10 transition font-semibold" @click="resetPoints">
+        <button class="responsive-action mobile-full-action border border-white/20 px-5 md:px-6 py-3 md:py-4 rounded-full hover:bg-white/10 transition font-semibold" @click="resetPoints">
           Zerar pontos
         </button>
-        <button class="border border-white/20 px-5 md:px-6 py-3 md:py-4 rounded-full hover:bg-white/10 transition font-semibold" @click="resetGame">
+        <button class="responsive-action mobile-full-action border border-white/20 px-5 md:px-6 py-3 md:py-4 rounded-full hover:bg-white/10 transition font-semibold" @click="resetGame">
           Zerar jogo
         </button>
       </div>
 
-      <section class="seo-content mt-16 grid md:grid-cols-2 gap-6">
-        <article class="p-6 rounded-3xl border border-white/10 bg-white/5">
+      <section class="seo-content mt-12 sm:mt-16 grid md:grid-cols-2 gap-4 sm:gap-6">
+        <article class="card-surface p-5 sm:p-6">
           <h2 class="text-2xl font-bold">Placar para jogos e treinos</h2>
           <p class="text-zinc-400 mt-3 leading-relaxed">
             Use o placar para acompanhar jogos de volei em quadras, escolas, campeonatos pequenos ou partidas entre amigos.
           </p>
         </article>
 
-        <article class="p-6 rounded-3xl border border-white/10 bg-white/5">
+        <article class="card-surface p-5 sm:p-6">
           <h2 class="text-2xl font-bold">Controles principais</h2>
           <p class="text-zinc-400 mt-3 leading-relaxed">
             Edite os nomes dos times, some ou remova pontos, marque sets, troque os lados e zere a partida quando precisar.
