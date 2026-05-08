@@ -14,6 +14,38 @@ const pointsA = ref(0)
 const pointsB = ref(0)
 const setsA = ref(0)
 const setsB = ref(0)
+const isLeftTeamA = ref(true)
+
+const leftTeamName = computed({
+  get: () => (isLeftTeamA.value ? teamA.value : teamB.value),
+  set: (value) => {
+    if (isLeftTeamA.value) {
+      teamA.value = value
+      return
+    }
+    teamB.value = value
+  },
+})
+
+const rightTeamName = computed({
+  get: () => (isLeftTeamA.value ? teamB.value : teamA.value),
+  set: (value) => {
+    if (isLeftTeamA.value) {
+      teamB.value = value
+      return
+    }
+    teamA.value = value
+  },
+})
+
+const leftTeamId = computed(() => (isLeftTeamA.value ? 'a' : 'b'))
+const rightTeamId = computed(() => (isLeftTeamA.value ? 'b' : 'a'))
+
+const leftPoints = computed(() => (isLeftTeamA.value ? pointsA.value : pointsB.value))
+const rightPoints = computed(() => (isLeftTeamA.value ? pointsB.value : pointsA.value))
+
+const leftSets = computed(() => (isLeftTeamA.value ? setsA.value : setsB.value))
+const rightSets = computed(() => (isLeftTeamA.value ? setsB.value : setsA.value))
 
 const addPoint = (team) => {
   if (team === 'a') {
@@ -42,18 +74,8 @@ const addSet = (team) => {
   setsB.value += 1
 }
 
-const swapTeams = () => {
-  const currentTeamA = teamA.value
-  const currentPointsA = pointsA.value
-  const currentSetsA = setsA.value
-
-  teamA.value = teamB.value
-  pointsA.value = pointsB.value
-  setsA.value = setsB.value
-
-  teamB.value = currentTeamA
-  pointsB.value = currentPointsA
-  setsB.value = currentSetsA
+const swapSides = () => {
+  isLeftTeamA.value = !isLeftTeamA.value
 }
 
 const resetPoints = () => {
@@ -85,49 +107,67 @@ const resetGame = () => {
       </p>
 
       <div class="scoreboard-grid grid lg:grid-cols-2 gap-4 md:gap-6 mt-8 md:mt-12">
-        <article class="score-card score-card-red rounded-[1.25rem] md:rounded-[1.5rem] border border-white/20 p-4 md:p-6 min-w-0">
-          <input v-model="teamA" class="team-input w-full bg-black/25 border border-white/20 rounded-2xl px-4 py-3 text-lg sm:text-xl md:text-2xl font-black text-white outline-none focus:border-white/70">
+        <article
+          :class="[
+            'score-card',
+            leftTeamId === 'a' ? 'score-card-red' : 'score-card-blue',
+            'rounded-[1.25rem] md:rounded-[1.5rem] border border-white/20 p-4 md:p-6 min-w-0',
+          ]"
+        >
+          <input
+            v-model="leftTeamName"
+            class="team-input w-full bg-black/25 border border-white/20 rounded-2xl px-4 py-3 text-lg sm:text-xl md:text-2xl font-black text-white outline-none focus:border-white/70"
+          />
 
           <div class="score-number font-black text-center tabular-nums leading-none my-5 md:my-10">
-            {{ pointsA }}
+            {{ leftPoints }}
           </div>
 
           <div class="sets-label text-center text-white/85 mb-4 md:mb-6 text-lg md:text-xl">
-            Sets: <strong class="text-white">{{ setsA }}</strong>
+            Sets: <strong class="text-white">{{ leftSets }}</strong>
           </div>
 
           <div class="control-grid grid sm:grid-cols-3 gap-2 md:gap-3">
-            <button class="primary-control responsive-action bg-white text-black px-3 py-3 md:py-4 rounded-2xl md:rounded-full font-black text-sm md:text-base" @click="addPoint('a')">
+            <button class="primary-control responsive-action bg-white text-black px-3 py-3 md:py-4 rounded-2xl md:rounded-full font-black text-sm md:text-base" @click="addPoint(leftTeamId)">
               + Ponto
             </button>
-            <button class="secondary-control responsive-action border border-white/30 bg-black/20 px-3 py-3 md:py-4 rounded-2xl md:rounded-full font-semibold text-sm md:text-base" @click="removePoint('a')">
+            <button class="secondary-control responsive-action border border-white/30 bg-black/20 px-3 py-3 md:py-4 rounded-2xl md:rounded-full font-semibold text-sm md:text-base" @click="removePoint(leftTeamId)">
               - Ponto
             </button>
-            <button class="secondary-control responsive-action border border-white/30 bg-black/20 px-3 py-3 md:py-4 rounded-2xl md:rounded-full font-semibold text-sm md:text-base" @click="addSet('a')">
+            <button class="secondary-control responsive-action border border-white/30 bg-black/20 px-3 py-3 md:py-4 rounded-2xl md:rounded-full font-semibold text-sm md:text-base" @click="addSet(leftTeamId)">
               + Set
             </button>
           </div>
         </article>
 
-        <article class="score-card score-card-blue rounded-[1.25rem] md:rounded-[1.5rem] border border-white/20 p-4 md:p-6 min-w-0">
-          <input v-model="teamB" class="team-input w-full bg-black/25 border border-white/20 rounded-2xl px-4 py-3 text-lg sm:text-xl md:text-2xl font-black text-white outline-none focus:border-white/70">
+        <article
+          :class="[
+            'score-card',
+            rightTeamId === 'a' ? 'score-card-red' : 'score-card-blue',
+            'rounded-[1.25rem] md:rounded-[1.5rem] border border-white/20 p-4 md:p-6 min-w-0',
+          ]"
+        >
+          <input
+            v-model="rightTeamName"
+            class="team-input w-full bg-black/25 border border-white/20 rounded-2xl px-4 py-3 text-lg sm:text-xl md:text-2xl font-black text-white outline-none focus:border-white/70"
+          />
 
           <div class="score-number font-black text-center tabular-nums leading-none my-5 md:my-10">
-            {{ pointsB }}
+            {{ rightPoints }}
           </div>
 
           <div class="sets-label text-center text-white/85 mb-4 md:mb-6 text-lg md:text-xl">
-            Sets: <strong class="text-white">{{ setsB }}</strong>
+            Sets: <strong class="text-white">{{ rightSets }}</strong>
           </div>
 
           <div class="control-grid grid sm:grid-cols-3 gap-2 md:gap-3">
-            <button class="primary-control responsive-action bg-white text-black px-3 py-3 md:py-4 rounded-2xl md:rounded-full font-black text-sm md:text-base" @click="addPoint('b')">
+            <button class="primary-control responsive-action bg-white text-black px-3 py-3 md:py-4 rounded-2xl md:rounded-full font-black text-sm md:text-base" @click="addPoint(rightTeamId)">
               + Ponto
             </button>
-            <button class="secondary-control responsive-action border border-white/30 bg-black/20 px-3 py-3 md:py-4 rounded-2xl md:rounded-full font-semibold text-sm md:text-base" @click="removePoint('b')">
+            <button class="secondary-control responsive-action border border-white/30 bg-black/20 px-3 py-3 md:py-4 rounded-2xl md:rounded-full font-semibold text-sm md:text-base" @click="removePoint(rightTeamId)">
               - Ponto
             </button>
-            <button class="secondary-control responsive-action border border-white/30 bg-black/20 px-3 py-3 md:py-4 rounded-2xl md:rounded-full font-semibold text-sm md:text-base" @click="addSet('b')">
+            <button class="secondary-control responsive-action border border-white/30 bg-black/20 px-3 py-3 md:py-4 rounded-2xl md:rounded-full font-semibold text-sm md:text-base" @click="addSet(rightTeamId)">
               + Set
             </button>
           </div>
@@ -135,7 +175,7 @@ const resetGame = () => {
       </div>
 
       <div class="match-controls flex flex-wrap gap-3 md:gap-4 mt-5 md:mt-8">
-        <button class="responsive-action mobile-full-action border border-white/20 px-5 md:px-6 py-3 md:py-4 rounded-full hover:bg-white/10 transition font-semibold" @click="swapTeams">
+        <button class="responsive-action mobile-full-action border border-white/20 px-5 md:px-6 py-3 md:py-4 rounded-full hover:bg-white/10 transition font-semibold" @click="swapSides">
           Trocar lados
         </button>
         <button class="responsive-action mobile-full-action border border-white/20 px-5 md:px-6 py-3 md:py-4 rounded-full hover:bg-white/10 transition font-semibold" @click="resetPoints">
@@ -183,7 +223,7 @@ const resetGame = () => {
 }
 
 .score-number {
-  font-size: clamp(6.5rem, 26vw, 15rem);
+  font-size: clamp(8rem, 30vw, 18rem);
   text-shadow: 0 10px 35px rgb(0 0 0 / 35%);
 }
 
