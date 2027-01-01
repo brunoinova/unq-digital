@@ -13,9 +13,14 @@ const breakMinutes = ref(5)
 const mode = ref('focus')
 const isRunning = ref(false)
 const remaining = ref(focusMinutes.value * 60)
+const alarmStatus = ref('')
 let intervalId
+let endsAt = 0
+let audioContext
+let scheduledAlarm = []
 
 const modeLabel = computed(() => mode.value === 'focus' ? 'Foco' : 'Pausa')
+const nextModeLabel = computed(() => mode.value === 'focus' ? 'pausa' : 'foco')
 
 const formattedTime = computed(() => {
   const minutes = Math.floor(remaining.value / 60)
@@ -25,31 +30,106 @@ const formattedTime = computed(() => {
 
 const setMode = (nextMode) => {
   mode.value = nextMode
+  alarmStatus.value = ''
   remaining.value = (nextMode === 'focus' ? focusMinutes.value : breakMinutes.value) * 60
+  if (isRunning.value) {
+    endsAt = Date.now() + (remaining.value * 1000)
+    scheduleAlarm()
+  }
+}
+
+const getCurrentDuration = () => (mode.value === 'focus' ? focusMinutes.value : breakMinutes.value) * 60
+
+const ensureAudioContext = () => {
+  if (!audioContext) {
+    audioContext = new (window.AudioContext || window.webkitAudioContext)()
+  }
+
+  if (audioContext.state === 'suspended') {
+    audioContext.resume()
+  }
+
+  return audioContext
+}
+
+const clearScheduledAlarm = () => {
+  scheduledAlarm.forEach((oscillator) => {
+    try {
+      oscillator.stop()
+    } catch {
+      // The oscillator may already have played.
+    }
+  })
+  scheduledAlarm = []
+}
+
+const scheduleAlarm = (cancelCurrent = true) => {
+  const context = ensureAudioContext()
+  const startsAt = context.currentTime + Math.max(0, (endsAt - Date.now()) / 1000)
+  const gain = audioContext.createGain()
+  gain.connect(audioContext.destination)
+  gain.gain.setValueAtTime(0.0001, startsAt)
+  gain.gain.exponentialRampToValueAtTime(0.2, startsAt + 0.02)
+  gain.gain.exponentialRampToValueAtTime(0.0001, startsAt + 1.1)
+
+  if (cancelCurrent) {
+    clearScheduledAlarm()
+  }
+
+  scheduledAlarm = [0, 0.28, 0.56].map((offset) => {
+    const oscillator = audioContext.createOscillator()
+    oscillator.type = 'sine'
+    oscillator.frequency.setValueAtTime(880, startsAt + offset)
+    oscillator.connect(gain)
+    oscillator.start(startsAt + offset)
+    oscillator.stop(startsAt + offset + 0.18)
+    return oscillator
+  })
+}
+
+const switchCycle = () => {
+  const nextMode = mode.value === 'focus' ? 'break' : 'focus'
+  mode.value = nextMode
+  remaining.value = getCurrentDuration()
+  endsAt = Date.now() + (remaining.value * 1000)
+  scheduleAlarm(false)
+  alarmStatus.value = `Tempo encerrado. Alternando para ${modeLabel.value.toLowerCase()}.`
 }
 
 const tick = () => {
-  if (remaining.value > 0) {
-    remaining.value -= 1
+  if (!isRunning.value) return
+
+  const secondsLeft = Math.max(0, Math.ceil((endsAt - Date.now()) / 1000))
+  remaining.value = secondsLeft
+
+  if (secondsLeft > 0) {
     return
   }
 
-  setMode(mode.value === 'focus' ? 'break' : 'focus')
+  switchCycle()
 }
 
 const start = () => {
   if (isRunning.value) return
   isRunning.value = true
+  alarmStatus.value = ''
+  endsAt = Date.now() + (remaining.value * 1000)
+  scheduleAlarm()
+  tick()
   intervalId = window.setInterval(tick, 1000)
 }
 
 const pause = () => {
+  tick()
   isRunning.value = false
   window.clearInterval(intervalId)
+  intervalId = undefined
+  clearScheduledAlarm()
 }
 
 const reset = () => {
   pause()
+  alarmStatus.value = ''
   setMode(mode.value)
 }
 
@@ -59,8 +139,17 @@ watch([focusMinutes, breakMinutes], () => {
   }
 })
 
+onMounted(() => {
+  document.addEventListener('visibilitychange', tick)
+  window.addEventListener('focus', tick)
+})
+
 onBeforeUnmount(() => {
   window.clearInterval(intervalId)
+  clearScheduledAlarm()
+  document.removeEventListener('visibilitychange', tick)
+  window.removeEventListener('focus', tick)
+  audioContext?.close()
 })
 </script>
 
@@ -76,7 +165,7 @@ onBeforeUnmount(() => {
       </h1>
 
       <p class="text-zinc-400 mt-4 max-w-2xl">
-        Um temporizador simples para alternar entre foco e pausa.
+        Um temporizador simples para alternar entre foco e pausa, mesmo quando voce troca de aba.
       </p>
 
       <div class="mt-8 sm:mt-12 card-surface responsive-panel text-center">
@@ -87,6 +176,11 @@ onBeforeUnmount(() => {
         <div class="tool-time font-black tabular-nums mt-8">
           {{ formattedTime }}
         </div>
+
+        <p class="text-zinc-400 mt-4 min-h-6" role="status" aria-live="polite">
+          <span v-if="alarmStatus">{{ alarmStatus }}</span>
+          <span v-else-if="isRunning">Ao zerar, o alarme toca e o timer alterna para {{ nextModeLabel }}.</span>
+        </p>
 
         <div class="flex flex-wrap justify-center gap-3 sm:gap-4 mt-8 sm:mt-10">
           <button v-if="!isRunning" class="responsive-action mobile-full-action bg-white text-black px-6 sm:px-7 py-3 sm:py-4 rounded-full font-semibold" @click="start">
